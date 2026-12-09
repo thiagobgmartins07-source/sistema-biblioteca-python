@@ -1,5 +1,4 @@
 
-
 from database import Database
 
 db = None
@@ -18,12 +17,22 @@ def menu():
 
 
 def cadastrar():
-    titulo = input("Título: ")
-    autor = input("Autor: ")
-    ano = input("Ano: ")
+    titulo = input("Título: ").strip()
+    autor = input("Autor: ").strip()
+    ano = input("Ano: ").strip()
 
-    db.adicionar(titulo, autor, ano)
-    print("Livro cadastrado!")
+    if not titulo or not autor or not ano:
+        print("Erro: todos os campos são obrigatórios.")
+        return
+
+    if not ano.isdigit():
+        print("Erro: informe um ano válido.")
+        return
+
+    if db.adicionar(titulo, autor, ano):
+        print("Livro cadastrado com sucesso!")
+    else:
+        print("Não foi possível cadastrar o livro.")
 
 
 def listar():
@@ -35,11 +44,19 @@ def listar():
 
     for livro in livros:
         status = "Disponível" if livro[4] else "Emprestado"
-        print(f"ID: {livro[0]} | {livro[1]} | {livro[2]} | {livro[3]} | {status}")
+        print(
+            f"ID: {livro[0]} | {livro[1]} | "
+            f"{livro[2]} | {livro[3]} | {status}"
+        )
 
 
 def buscar():
-    termo = input("Digite o título ou autor: ")
+    termo = input("Digite o título ou autor: ").strip()
+
+    if not termo:
+        print("Digite algo para pesquisar.")
+        return
+
     resultados = db.buscar(termo)
 
     if not resultados:
@@ -47,46 +64,75 @@ def buscar():
         return
 
     for livro in resultados:
-        print(f"ID: {livro[0]} | {livro[1]} | {livro[2]}")
+        status = "Disponível" if livro[4] else "Emprestado"
+        print(
+            f"ID: {livro[0]} | {livro[1]} | "
+            f"{livro[2]} | {status}"
+        )
 
 
 def atualizar():
-    livro_id = input("ID do livro: ")
-    titulo = input("Novo título: ")
-    autor = input("Novo autor: ")
-    ano = input("Novo ano: ")
+    livro_id = input("ID do livro: ").strip()
+
+    if not livro_id.isdigit():
+        print("Erro: informe um ID válido.")
+        return
+
+    titulo = input("Novo título: ").strip()
+    autor = input("Novo autor: ").strip()
+    ano = input("Novo ano: ").strip()
+
+    if not titulo or not autor or not ano:
+        print("Erro: todos os campos são obrigatórios.")
+        return
+
+    if not ano.isdigit():
+        print("Erro: informe um ano válido.")
+        return
 
     if db.atualizar(livro_id, titulo, autor, ano):
-        print("Livro atualizado!")
+        print("Livro atualizado com sucesso!")
     else:
-        print("Livro não encontrado.")
+        print("Livro não encontrado ou não foi possível atualizar.")
 
 
 def excluir():
-    livro_id = input("ID do livro: ")
+    livro_id = input("ID do livro: ").strip()
+
+    if not livro_id.isdigit():
+        print("Erro: informe um ID válido.")
+        return
 
     if db.excluir(livro_id):
-        print("Livro excluído!")
+        print("Livro excluído com sucesso!")
     else:
-        print("Não foi possível excluir.")
+        print("Livro não encontrado ou não foi possível excluir.")
 
 
 def emprestar():
-    livro_id = input("ID do livro: ")
+    livro_id = input("ID do livro: ").strip()
+
+    if not livro_id.isdigit():
+        print("Erro: informe um ID válido.")
+        return
 
     if db.emprestar(livro_id):
-        print("Empréstimo registrado!")
+        print("Livro emprestado com sucesso!")
     else:
-        print("Livro indisponível ou não encontrado.")
+        print("Livro não encontrado ou já está emprestado.")
 
 
 def devolver():
-    livro_id = input("ID do livro: ")
+    livro_id = input("ID do livro: ").strip()
+
+    if not livro_id.isdigit():
+        print("Erro: informe um ID válido.")
+        return
 
     if db.devolver(livro_id):
-        print("Devolução registrada!")
+        print("Livro devolvido com sucesso!")
     else:
-        print("Livro não encontrado ou já disponível.")
+        print("Livro não encontrado ou já está disponível.")
 
 
 def main():
@@ -96,7 +142,7 @@ def main():
     try:
         while True:
             menu()
-            opcao = input("Escolha: ")
+            opcao = input("Escolha: ").strip()
 
             if opcao == "1":
                 cadastrar()
