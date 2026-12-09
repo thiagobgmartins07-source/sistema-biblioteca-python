@@ -2,6 +2,12 @@
 
 Aplicação de terminal desenvolvida em Python para gerenciar o acervo de uma biblioteca. Os dados são armazenados em um banco SQLite, permitindo cadastrar, consultar e atualizar livros, além de controlar empréstimos e devoluções.
 
+## 🖥️ Demonstração visual
+
+A imagem abaixo é uma **representação ilustrativa** da interface de terminal e das funcionalidades do projeto; não é uma captura real de uma execução.
+
+![Demonstração ilustrativa](assets/demo-biblioteca.svg)
+
 ## ✨ Funcionalidades
 
 - Cadastrar livros com título, autor e ano de publicação.
