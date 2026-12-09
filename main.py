@@ -1,7 +1,8 @@
 
+
 from database import Database
 
-db = Database()
+db = None
 
 
 def menu():
@@ -40,6 +41,10 @@ def listar():
 def buscar():
     termo = input("Digite o título ou autor: ")
     resultados = db.buscar(termo)
+
+    if not resultados:
+        print("Nenhum livro encontrado.")
+        return
 
     for livro in resultados:
         print(f"ID: {livro[0]} | {livro[1]} | {livro[2]}")
@@ -84,26 +89,38 @@ def devolver():
         print("Livro não encontrado ou já disponível.")
 
 
-while True:
-    menu()
-    opcao = input("Escolha: ")
+def main():
+    global db
+    db = Database()
 
-    if opcao == "1":
-        cadastrar()
-    elif opcao == "2":
-        listar()
-    elif opcao == "3":
-        buscar()
-    elif opcao == "4":
-        atualizar()
-    elif opcao == "5":
-        excluir()
-    elif opcao == "6":
-        emprestar()
-    elif opcao == "7":
-        devolver()
-    elif opcao == "0":
-        print("Sistema encerrado.")
-        break
-    else:
-        print("Opção inválida.")
+    try:
+        while True:
+            menu()
+            opcao = input("Escolha: ")
+
+            if opcao == "1":
+                cadastrar()
+            elif opcao == "2":
+                listar()
+            elif opcao == "3":
+                buscar()
+            elif opcao == "4":
+                atualizar()
+            elif opcao == "5":
+                excluir()
+            elif opcao == "6":
+                emprestar()
+            elif opcao == "7":
+                devolver()
+            elif opcao == "0":
+                print("Sistema encerrado.")
+                break
+            else:
+                print("Opção inválida.")
+
+    finally:
+        db.fechar()
+
+
+if __name__ == "__main__":
+    main()
